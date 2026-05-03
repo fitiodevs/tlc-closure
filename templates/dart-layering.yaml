@@ -1,0 +1,70 @@
+# tlc-closure — Dart layering rules (v0.1)
+#
+# Synthesises forward touchpoints when a task adds a new symbol that has no
+# existing graph node yet. Each rule says: "if a file lands at <pattern>,
+# expect these companion files to exist within the same feature."
+#
+# Per-project overrides go in .tlc-closure/env.json under "layering_overrides".
+
+rules:
+  - name: domain_entity
+    when_path: "lib/features/*/domain/entities/*.dart"
+    expects:
+      - kind: mapper
+        path: "lib/features/{feature}/data/mappers/{stem}_mapper.dart"
+        rules: [file_exists, type_match, import_resolved]
+      - kind: consumer
+        path: "lib/features/{feature}/presentation/**/*.dart"
+        rules: [import_resolved]
+        relation: consumes
+        confidence: advisory   # at least one consumer expected, not strict
+
+  - name: abstract_repository
+    when_path: "lib/features/*/domain/repositories/*_repository.dart"
+    expects:
+      - kind: impl
+        path: "lib/features/{feature}/data/repositories/*_repository_impl.dart"
+        rules: [file_exists, type_match, exception_mapping]
+      - kind: provider
+        path: "lib/features/{feature}/presentation/providers/*_repository_providers.dart"
+        rules: [file_exists, backendconfig_switch, datasource_wired]
+
+  - name: datasource
+    when_path: "lib/features/*/data/datasources/*_datasource.dart"
+    expects:
+      - kind: provider_for_datasource
+        path: "lib/features/{feature}/presentation/providers/*_datasource_providers.dart"
+        rules: [file_exists, type_match]
+
+  - name: page
+    when_path: "lib/features/*/presentation/pages/*_page.dart"
+    expects:
+      - kind: route
+        path: "lib/router/app_routes.dart"
+        rules: [route_registered]
+      - kind: router_entry
+        path: "lib/router/app_router.dart"
+        rules: [route_registered]
+
+  - name: design_system_widget
+    when_path: "lib/core/widgets/**/*.dart"
+    expects:
+      - kind: preview_entry
+        path: "lib/core/theme/preview/design_system_preview.dart"
+        rules: [preview_registered]
+        confidence: project_specific   # only enforce if preview file exists
+
+  - name: freezed_or_jsonserializable
+    when_content_contains: ["@freezed", "@JsonSerializable"]
+    expects:
+      - kind: codegen_companion
+        rules: [freezed_generated]
+
+  - name: public_function_with_branches
+    when_content_matches: '\\b(if|switch)\\b'
+    when_path: "lib/**/*.dart"
+    expects:
+      - kind: test
+        path: "test/{mirror}_test.dart"
+        rules: [test_exists, test_passes]
+        confidence: advisory   # only enforced when explicitly added to closure plan

@@ -1,0 +1,21 @@
+Vendored from tlc-spec-driven, licensed under CC-BY-4.0.
+
+Original author: Felipe Rodrigues (https://github.com/felipfr)
+Original project: Tech Lead's Club (https://github.com/tech-leads-club)
+Original license: Creative Commons Attribution 4.0 International (CC-BY-4.0)
+Full text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+The reference documents under `references/` (project-init.md, roadmap.md,
+brownfield-mapping.md, concerns.md, specify.md, discuss.md, design.md,
+tasks.md, implement.md, validate.md, quick-mode.md, session-handoff.md,
+state-management.md, coding-principles.md, context-limits.md, code-analysis.md)
+are vendored from this upstream project under CC-BY-4.0.
+
+Attribution: "Based on tlc-spec-driven by Felipe Rodrigues / Tech Lead's Club,
+licensed under CC-BY-4.0. https://github.com/tech-leads-club"
+
+Modifications made by Fitio Devs in this fork are limited to:
+- The execution wrapper described in SKILL.md (Override of implement.md)
+  injects closure-scan, closure-plan, closure-verify, and ralph-loop steps
+  around the unmodified tlc Execute logic.
+- No textual changes to the vendored references files in this initial v0.1.

@@ -1,0 +1,23 @@
+# tlc-closure runtime artefacts (per-project, never committed to the skill repo)
+.tlc-closure/
+graphify-out/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Local examples scratch (intentional examples should be committed under examples/)
+examples/scratch/
